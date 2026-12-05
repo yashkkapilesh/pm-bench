@@ -43,6 +43,7 @@ from .common import (
     run_title,
     score,
 )
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 
@@ -359,6 +360,7 @@ def _dataset_line(runs: list[dict[str, Any]]) -> str:
     return f"Dataset {ds['sha256'][:8]} · {ds['tasks']} tasks"
 
 
+@enhance_report
 def render_leaderboard(runs: list[dict[str, Any]]) -> str:
     """``runs`` must already be in finishing order (see ``harness.standings``)."""
     title, hero = board_title(runs)
@@ -482,6 +484,7 @@ def _task_table(run: dict[str, Any], cats: list[str]) -> str:
             f"</table></div>")
 
 
+@enhance_report
 def render_run(run: dict[str, Any]) -> str:
     title, hero = run_title(run)
     cats = run_categories([run])

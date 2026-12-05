@@ -1,0 +1,17 @@
+{
+  "id": "pm-bench",
+  "title": "PM Bench",
+  "category": "metrics-experimentation",
+  "summary": "Evaluate AI on actual product work.",
+  "useCase": "Compare your own model runs on 100 product-management tasks spanning PRD critique, prioritization, synthesis, metrics and requirements. Bundled scores are mock baselines, not real model rankings.",
+  "output": "A scored leaderboard, category breakdowns, per-run reports, share cards and machine-readable results.",
+  "platform": "Python CLI + report",
+  "type": "tool",
+  "rank": -52,
+  "helpers": [],
+  "image": "assets/tools/pm-bench-900.webp",
+  "imageAlt": "Conceptual editorial cover for PM Bench.",
+  "repository": "https://github.com/yashkkapilesh/pm-bench",
+  "download": "downloads/tools/pm-bench-source.zip",
+  "page": "resources/pm-bench.html"
+}
