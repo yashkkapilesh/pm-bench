@@ -1,0 +1,15 @@
+pm-bench leaderboard  dataset 5a3174de  100 tasks
+
+Mock heuristic leads at 69.5 of 100
+4 entrants on 100 product-management tasks. 37.5 points clear of Mock keyword.
+Every entrant here is a mock baseline, not a model.
+
+  Pos  Entrant          Total     Gap    PRD   Prio  Synth Metric    Req  Passed
+  P1   Mock heuristic    69.5  Leader   66.7   90.2   80.0   20.0   90.7  52/100
+  P2   Mock keyword      32.0   -37.5   28.7   41.2   46.0    0.0   44.2  14/100
+  P3   Mock random       22.8   -46.7   21.0   19.1   38.5    0.0   35.2   4/100
+  P4   Mock naive        11.6   -57.9    0.0   17.8   15.0    0.0   25.0   6/100
+
+Mock baselines only. No real model results are included. These entrants are rule
+scripts and random guessers that ship with pm-bench, so the harness and reports
+can be checked without a key.

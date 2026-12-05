@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pm-bench"
+version = "0.1.0"
+description = "An open benchmark of LLMs on product-management work: 100 tasks, 5 categories, deterministic scorers, a static leaderboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["benchmark", "llm", "evaluation", "product-management", "leaderboard", "prd", "prioritization", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/pm-bench"
+Issues = "https://github.com/yashkkapilesh/pm-bench/issues"
+Changelog = "https://github.com/yashkkapilesh/pm-bench/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pm-bench = "pm_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pm_bench"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "scripts", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"src/pm_bench/report/card.py" = ["E501"]
+"src/pm_bench/report/html.py" = ["E501"]
+"scripts/*" = ["E501", "S311"]
+"src/pm_bench/providers.py" = ["S311"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pm_bench"]
+known-local-folder = ["helpers"]

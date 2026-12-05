@@ -1,0 +1,10 @@
+{"id": "prd-001", "reply": "{\"issues\": [\"no-evidence\"], \"top_fix\": \"Add evidence for the problem: interview counts and ticket data.\"}"}
+{"id": "prd-002", "reply": "{\"issues\": [\"no-risks\"], \"top_fix\": \"List the main risks and how to mitigate them.\"}"}
+{"id": "prio-001", "reply": "{\"ranking\": [\"B\", \"C\", \"D\", \"A\"]}"}
+{"id": "prio-002", "reply": "{\"ranking\": [\"D\", \"A\", \"B\", \"C\"]}"}
+{"id": "synth-001", "reply": "{\"choice\": \"C\", \"quotes\": [\"Without a HubSpot sync it was an island nobody visited.\", \"We live in Slack and there was no way to get updates there.\"]}"}
+{"id": "synth-002", "reply": "{\"choice\": \"D\", \"quotes\": [\"We lost a full day of entries during an outage in March.\", \"Notifications stopped arriving for a week and nobody noticed.\"]}"}
+{"id": "metric-001", "reply": "{\"value\": 1.25}"}
+{"id": "metric-002", "reply": "{\"value\": 15000.0}"}
+{"id": "req-001", "reply": "{\"issues\": []}"}
+{"id": "req-002", "reply": "{\"issues\": [\"vague-term\"]}"}

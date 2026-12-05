@@ -1,0 +1,29 @@
+name: Bug report
+description: A scorer gives the wrong score, something crashes, or a report renders wrong
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: pm-bench version
+      placeholder: "pm-bench --version"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command and reply
+      description: The exact command, the task id and the model reply that was scored wrong (no API keys).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: "e.g. expected req-013 to score 100 for issues [escape-clause, passive-no-actor, vague-term], got 67."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python version and OS

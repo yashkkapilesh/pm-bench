@@ -1,0 +1,23 @@
+name: New task or gold-label fix
+description: Propose a task, a category, or challenge a gold label
+labels: ["dataset"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options: ["Gold label looks wrong", "New task", "New category"]
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: Task id (for label fixes)
+      placeholder: "prd-007"
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: Prompt, proposed gold answer, and why. Synthetic content only, never customer data.
+    validations:
+      required: true

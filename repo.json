@@ -1,0 +1,6 @@
+{
+  "name": "pm-bench",
+  "description": "An open benchmark of LLMs on real PM work: 100 tasks across PRD critique, prioritisation, synthesis faithfulness, metric reasoning and requirement quality. Deterministic scorers, BYOK providers, a static leaderboard as a race timing sheet. Ships mock baselines only, no invented model results.",
+  "topics": ["product-management", "llm", "benchmark", "evaluation", "llm-evaluation", "leaderboard", "prd", "prioritization", "agent-skills", "cli", "python", "local-first"],
+  "homepage": ""
+}

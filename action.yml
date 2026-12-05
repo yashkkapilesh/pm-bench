@@ -1,0 +1,39 @@
+name: pm-bench
+description: Score an answers file (or a mock baseline) on pm-bench and fail under a threshold.
+branding:
+  icon: flag
+  color: gray-dark
+inputs:
+  answers:
+    description: JSONL file of {"id", "reply"} lines. Leave empty to run a mock baseline.
+    default: ""
+  baseline:
+    description: Mock baseline used when no answers file is given.
+    default: heuristic
+  fail-under:
+    description: Fail the job when the total is below this.
+    default: "0"
+  out-dir:
+    description: Where to write the HTML report, card and badge.
+    default: pm-bench-report
+outputs:
+  total:
+    description: Total score out of 100.
+    value: ${{ steps.bench.outputs.total }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - id: bench
+      shell: bash
+      env:
+        ANSWERS: ${{ inputs.answers }}
+        BASELINE: ${{ inputs.baseline }}
+        FAIL_UNDER: ${{ inputs.fail-under }}
+        OUT_DIR: ${{ inputs.out-dir }}
+      run: |
+        if [ -n "$ANSWERS" ]; then src=(--answers "$ANSWERS"); else src=(--model "$BASELINE"); fi
+        pm-bench run "${src[@]}" -o "$OUT_DIR/run.json" --out-dir "$OUT_DIR" --format md \
+          --fail-under "$FAIL_UNDER" | tee -a "$GITHUB_STEP_SUMMARY"
+        python -c "import json,sys; print('total=' + str(json.load(open(sys.argv[1]))['summary']['total']))" "$OUT_DIR/run.json" >> "$GITHUB_OUTPUT"
